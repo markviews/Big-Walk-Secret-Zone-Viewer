@@ -43,7 +43,6 @@ public class SecretZoneViewer : BasePlugin {
         
         // turn things on
         string[] objects = {
-            "",
             "Positioner/Corpse talking",
             "Positioner/AdditionalCorpses/Corpses/Corpse talking (1)",
             "Positioner/AdditionalCorpses/Corpses/Corpse talking (2)",
@@ -62,7 +61,7 @@ public class SecretZoneViewer : BasePlugin {
             "Positioner/LookChangeProp/LookChangeKernal/torch",
         };
         foreach (string path in objects) {
-            Transform t = path == "" ? zone.transform : zone.transform.Find(path);
+            Transform t = zone.transform.Find(path);
             if (t == null) continue;
             for (Transform up = t; up != null; up = up.parent) up.gameObject.SetActive(true);
         }
